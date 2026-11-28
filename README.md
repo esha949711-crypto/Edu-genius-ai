@@ -6,7 +6,7 @@ EduGenius AI is a multi-page Streamlit learning assistant with a premium **light
 
 - **Dashboard:** session-based study time, completed sessions, quiz performance, plan progress, recent activity, upcoming tasks, and subject results.
 - **Learning assessment:** subject and academic-level selection, five MCQs, scored answers, strengths/areas to review, and recommendations.
-- **AI study tutor:** follow-up chat with beginner/intermediate/advanced and English/Roman Urdu choices. Gemini answers are enabled when configured; a clearly identified demo response is used otherwise.
+- **AI study tutor:** follow-up chat with beginner/intermediate/advanced levels, English/Roman Urdu, and four guided modes: concept explanation, step-by-step problem solving, exam revision, and Socratic coaching. Gemini answers are enabled when configured; a clearly identified demo response is used otherwise.
 - **Study planner:** creates a seven-day schedule from selected subjects and a stated goal, includes revision/practice blocks, and allows tasks to be checked off.
 - **Quiz generator:** generates MCQs for a subject/topic/difficulty using Gemini; if no AI is configured or a response cannot be parsed, the app uses a labeled foundational subject question bank. Scoring and explanations are shown after submission.
 - **Document analyzer:** extracts text from PDF, DOCX, TXT, and Markdown and provides summaries, topic extraction, revision notes, practice prompts, definitions, concept explanations, or a study guide. Local demo-mode tools are labeled as such.
