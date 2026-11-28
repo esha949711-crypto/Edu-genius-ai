@@ -304,6 +304,20 @@ def dashboard_page() -> None:
     with c3: metric_card("Quiz performance", f"{avg_score}%" if avg_score is not None else "—", "Average across completed quizzes and assessments" if attempts else "Complete a quiz to establish your baseline", "◎")
     with c4: metric_card("Plan completion", f"{progress}%" if progress is not None else "—", f"{complete} of {len(tasks)} planned tasks complete" if tasks else "Create a study plan to track progress", "✧")
     st.write("")
+    week_start = date.today() - timedelta(days=date.today().weekday())
+    week_minutes = sum(int(s.get("minutes", 0)) for s in sessions if s.get("date", "") >= week_start.isoformat())
+    recorded_days = {s.get("date", "") for s in sessions}
+    streak_cursor = date.today() if date.today().isoformat() in recorded_days else date.today() - timedelta(days=1)
+    study_streak = 0
+    while streak_cursor.isoformat() in recorded_days:
+        study_streak += 1
+        streak_cursor -= timedelta(days=1)
+    st.markdown("### Learning momentum")
+    m1, m2, m3 = st.columns(3)
+    with m1: metric_card("Study time this week", f"{week_minutes // 60}h {week_minutes % 60}m", "Based on sessions recorded since Monday", "◷")
+    with m2: metric_card("Study-day streak", f"{study_streak} day(s)", "Consecutive recorded study days", "✦")
+    with m3: metric_card("Assessments completed", str(len(st.session_state.assessment_attempts)), "Learning assessment attempts in this session", "◎")
+    st.write("")
     left, right = st.columns([1.35, 1])
     with left:
         st.markdown("### Subject progress")
@@ -407,12 +421,19 @@ def assessment_page() -> None:
 
 
 def tutor_page() -> None:
-    page_header("Ask, explore, understand", "AI study tutor", "Work through a concept at your pace. Ask follow-ups, request examples, or switch the explanation level and language.")
+    page_header("Ask, explore, understand", "AI study tutor", "Get guided explanations, worked examples, exam revision, or coaching that helps you reason independently.")
     key_present = bool(get_api_key())
     st.markdown(f"<span class='status-pill'>{'Gemini connected' if key_present else 'Demo mode · add Gemini API key for live AI'}</span>", unsafe_allow_html=True)
-    c1, c2 = st.columns(2)
+    c1, c2, c3 = st.columns(3)
     level = c1.selectbox("Explanation level", ["Beginner", "Intermediate", "Advanced"], key="tutor_level")
     language = c2.selectbox("Response language", ["English", "Roman Urdu"], index=0 if st.session_state.profile.get("language") == "English" else 1, key="tutor_language")
+    mode = c3.selectbox("Tutoring approach", ["Concept explanation", "Step-by-step problem solving", "Exam revision", "Socratic coaching"], key="tutor_mode")
+    mode_guidance = {
+        "Concept explanation": "Build intuition first, define key terms, use a familiar analogy, then give one practical example.",
+        "Step-by-step problem solving": "Show the method in numbered steps, explain why each step is valid, check units or calculations, and state the final result clearly.",
+        "Exam revision": "Prioritize high-value ideas, common misconceptions, a compact revision summary, and one short exam-style practice prompt.",
+        "Socratic coaching": "Guide the learner with one focused question or hint at a time. Do not reveal the full solution immediately; respond to the learner's reasoning."
+    }
     for item in st.session_state.chat_history:
         with st.chat_message(item["role"]):
             st.markdown(item["content"])
@@ -421,17 +442,25 @@ def tutor_page() -> None:
         st.session_state.chat_history.append({"role": "user", "content": question})
         earlier_turns = st.session_state.chat_history[:-1][-8:]
         context = "\n".join(f"{turn['role'].upper()}: {turn['content']}" for turn in earlier_turns)
-        prompt = f"You are a careful, student-friendly tutor. Explain at {level} level in {language}. Be accurate, structured, and clear. For math, show steps; for uncertain or underspecified questions, ask a clarifying question.\n\nRecent conversation:\n{context or '(no earlier turns)'}\n\nCurrent question: {question}"
+        prompt = f"""You are EduGenius AI, a careful and encouraging academic tutor.
+Learner level: {level}. Response language: {language}. Tutoring approach: {mode}.
+Approach instructions: {mode_guidance[mode]}
+Be accurate and age-appropriate. Explain unfamiliar terms, use clear structure, and distinguish established facts from uncertainty. For calculations, show and verify the steps. If the question lacks essential information, ask one concise clarifying question. Do not invent citations or pretend to have read materials that were not supplied. Finish with one brief check-for-understanding question when appropriate.
+
+Recent conversation:
+{context or '(no earlier turns)'}
+
+Current question: {question}"""
         response = ai_generate(prompt)
         if response is None:
             issue = "Gemini could not complete a live response, so this is a general study scaffold." if st.session_state.last_ai_error else "No Gemini key is configured, so this is a general study scaffold."
             response = (f"**Demo mode:** {issue}\n\n" +
                         f"I can help you structure this question: **{question}**\n\n" +
-                        "1. Identify the key terms and what the question is asking.\n2. List what you already know.\n3. Work through one small example, checking each step.\n\nAdd a Gemini API key in Settings to enable tailored responses." )
+                        "1. Identify the key terms and what the question is asking.\n2. List what you already know.\n3. Work through one small example, checking each step.\n\nAdd a Gemini API key in Settings to enable tailored responses.")
             if st.session_state.last_ai_error:
                 st.warning(st.session_state.last_ai_error)
         st.session_state.chat_history.append({"role": "assistant", "content": response})
-        add_activity("Asked the AI study tutor a question")
+        add_activity(f"Asked the AI study tutor · {mode.lower()}")
         st.rerun()
     if st.session_state.chat_history and st.button("Clear conversation", key="clear_chat"):
         st.session_state.chat_history = []
