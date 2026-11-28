@@ -103,6 +103,21 @@ def apply_theme() -> None:
       hr { border-color:var(--border); }
       .status-pill { display:inline-block;padding:.28rem .68rem;border-radius:999px;background:#EAF8F2;color:#147A5A;font-size:.75rem;font-weight:700;border:1px solid #CDEFE0; }
       input[type="radio"],input[type="checkbox"] { accent-color:var(--accent); }
+      /* Refined component system */
+      [data-testid="stVerticalBlock"] > [data-testid="stForm"] { background:#FFFFFF; border:1px solid var(--border); border-radius:16px; padding:1.15rem 1.25rem; box-shadow:var(--shadow); }
+      [data-testid="stFileUploader"] section { background:#FBFCFF; border:1.5px dashed #C9D3EE; border-radius:14px; padding:1rem; }
+      [data-testid="stFileUploader"] section:hover { border-color:#8798F2; background:#F5F7FF; }
+      [data-testid="stChatMessage"][data-testid] { padding:.9rem 1rem; margin-bottom:.65rem; }
+      [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) { background:#F0F3FF; border-color:#DDE4FF; }
+      [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) { background:#FFFFFF; border-color:#E4E9F2; }
+      [data-testid="stChatInput"] textarea { background:#FFFFFF !important; border:1px solid #DCE3F0 !important; border-radius:14px !important; }
+      [data-testid="stProgress"] { background:#E9EDF7; border-radius:999px; overflow:hidden; }
+      [data-testid="stProgress"] > div > div { border-radius:999px; }
+      [data-testid="stDataFrame"],[data-testid="stTable"] { border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+      [data-baseweb="select"] [role="option"]:hover { background:#EEF1FF; }
+      .stDownloadButton>button { border-radius:10px; font-weight:700; }
+      .stCaption, [data-testid="stCaptionContainer"] { color:var(--muted); }
+      :focus-visible { outline-color:#5268E8 !important; }
       @media(max-width:700px) {
         .main .block-container { padding-top:1rem; }
         .hero { padding:1.2rem; border-radius:15px; }
@@ -796,7 +811,8 @@ def render_sidebar() -> str:
     with st.sidebar:
         st.markdown("<div style='padding:.65rem .35rem 1.15rem'><div style='font:800 1.38rem "Plus Jakarta Sans",sans-serif;letter-spacing:-.045em;color:#202D49'>✦ EduGenius <span style='background:linear-gradient(90deg,#5268E8,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent'>AI</span></div><div style='color:#8290A3;font-size:.68rem;font-weight:700;letter-spacing:.13em;margin-top:.32rem'>SMART LEARNING WORKSPACE</div></div>", unsafe_allow_html=True)
         st.markdown("<div class='section-kicker'>Workspace</div>", unsafe_allow_html=True)
-        selected = st.radio("Navigate", PAGE_OPTIONS, key="nav_page", label_visibility="collapsed")
+        nav_icons = {"Dashboard": "⌂", "Learning Assessment": "◎", "AI Study Tutor": "✦", "Personalized Study Planner": "▦", "Smart Quiz Generator": "✓", "Document Analyzer": "▤", "Learning Analytics": "↗", "Settings and About": "⚙"}
+        selected = st.radio("Navigate", PAGE_OPTIONS, key="nav_page", label_visibility="collapsed", format_func=lambda page: f"{nav_icons.get(page, '•')}   {page}")
         st.divider()
         name = st.session_state.profile.get("name", "Student")
         st.markdown(f"<div class='glass-card' style='padding:.9rem'><div style='color:#5268E8;font-weight:700'>◉ &nbsp;{name}</div><div class='small'>{st.session_state.profile.get('level', 'High school')} learner</div></div>", unsafe_allow_html=True)
