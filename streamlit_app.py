@@ -43,43 +43,62 @@ LEVELS = ["Middle school", "High school", "Undergraduate", "Graduate"]
 def apply_theme() -> None:
     st.markdown("""
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-      :root { --bg:#0B1220; --panel:#121C2B; --panel-raised:#182437; --border:#263449; --accent:#76A9FA; --accent-strong:#4C83D8; --positive:#55C99A; --text:#E8EDF5; --muted:#A0AEC0; }
+      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+      :root {
+        --bg:#F6F8FC; --surface:#FFFFFF; --surface-soft:#F0F4FF;
+        --border:#E5EAF3; --accent:#5268E8; --accent-dark:#4054CF;
+        --accent-soft:#EEF1FF; --text:#172033; --muted:#68758B;
+        --success:#138A68; --shadow:0 10px 30px rgba(31,48,86,.06);
+      }
       html, body, [class*="css"] { font-family:'DM Sans',sans-serif; color:var(--text); }
-      .stApp { background:linear-gradient(145deg,rgba(39,66,103,.12),transparent 38%),var(--bg); }
-      .main .block-container { max-width:1440px; padding-top:2rem; padding-bottom:3rem; }
-      [data-testid="stHeader"] { background:rgba(11,18,32,.88); }
-      [data-testid="stSidebar"] { background:#0E1725; border-right:1px solid var(--border); }
+      .stApp { background:radial-gradient(circle at 85% 0%,rgba(116,132,255,.09),transparent 28%),var(--bg); }
+      .main .block-container { max-width:1480px; padding-top:1.7rem; padding-bottom:3rem; }
+      [data-testid="stHeader"] { background:rgba(246,248,252,.88); }
+      [data-testid="stSidebar"] { background:#FFFFFF; border-right:1px solid var(--border); }
+      [data-testid="stSidebar"] > div:first-child { background:#FFFFFF; }
       [data-testid="stSidebar"] * { color:var(--text); }
-      h1,h2,h3,h4 { font-family:'DM Sans',sans-serif !important; letter-spacing:-.025em; color:var(--text) !important; font-weight:650 !important; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] label { padding:.48rem .65rem; border-radius:10px; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:var(--accent-soft); }
+      h1,h2,h3,h4 { font-family:'Plus Jakarta Sans','DM Sans',sans-serif !important; letter-spacing:-.035em; color:var(--text) !important; font-weight:750 !important; }
+      h1 { font-size:2rem !important; } h2 { font-size:1.45rem !important; } h3 { font-size:1.12rem !important; }
       p, label, span, li { color:inherit; }
-      .muted { color:var(--muted); }
-      .hero { padding:1.6rem 1.8rem; border:1px solid var(--border); border-left:3px solid var(--accent-strong); border-radius:14px; background:linear-gradient(115deg,#162337,#121C2B 70%); box-shadow:0 12px 30px rgba(0,0,0,.16); }
-      .eyebrow { color:var(--accent); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-      .hero-title { font:700 2rem 'DM Sans',sans-serif; margin:.42rem 0 .25rem; color:var(--text); }
-      .hero-copy { color:var(--muted); margin:0; max-width:720px; line-height:1.6; }
-      .metric-card, .glass-card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:1.1rem 1.15rem; box-shadow:0 8px 22px rgba(0,0,0,.12); height:100%; }
-      .metric-label { color:var(--muted); font-size:.82rem; margin-bottom:.52rem; }
-      .metric-value { color:var(--text); font:700 1.75rem 'DM Sans',sans-serif; line-height:1.1; }
-      .metric-note { color:var(--muted); font-size:.76rem; margin-top:.45rem; }
-      .card-icon { color:var(--accent); font-size:1.2rem; margin-bottom:.55rem; }
-      .section-kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.12em; font-size:.7rem; font-weight:700; }
-      .stButton>button { border-radius:9px; border:1px solid #34465E; background:#1A293D; color:var(--text); font-weight:600; transition:background .16s ease,border-color .16s ease; }
-      .stButton>button:hover { border-color:var(--accent-strong); background:#223752; color:white; }
+      .muted,.small { color:var(--muted) !important; }
+      .hero { padding:1.7rem 1.9rem; border:1px solid #E4E9FA; border-radius:20px; background:linear-gradient(115deg,#FFFFFF 0%,#F2F4FF 100%); box-shadow:var(--shadow); }
+      .eyebrow { color:var(--accent); font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+      .hero-title { font:800 2rem 'Plus Jakarta Sans',sans-serif; margin:.42rem 0 .3rem; color:#172033; letter-spacing:-.04em; }
+      .hero-copy { color:var(--muted); margin:0; max-width:760px; line-height:1.65; }
+      .metric-card,.glass-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.15rem 1.2rem; box-shadow:var(--shadow); height:100%; }
+      .metric-card { min-height:145px; }
+      .metric-label { color:var(--muted); font-size:.8rem; font-weight:600; margin-bottom:.55rem; }
+      .metric-value { color:var(--text); font:800 1.8rem 'Plus Jakarta Sans',sans-serif; line-height:1.1; }
+      .metric-note { color:var(--muted); font-size:.74rem; margin-top:.5rem; line-height:1.45; }
+      .card-icon { color:var(--accent); font-size:1.15rem; margin-bottom:.55rem; }
+      .section-kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.13em; font-size:.68rem; font-weight:800; }
+      .stButton>button { border-radius:10px; border:1px solid #DCE3F0; background:#FFFFFF; color:#26334B; font-weight:700; min-height:2.55rem; transition:all .16s ease; }
+      .stButton>button:hover { border-color:#AAB7F7; background:var(--accent-soft); color:var(--accent-dark); }
       .stButton>button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-      [data-testid="stFormSubmitButton"] button { background:#315E9C; border-color:#315E9C; color:white; }
-      [data-testid="stFormSubmitButton"] button:hover { background:#3B70B8; border-color:#3B70B8; }
-      .stTextInput input, .stTextArea textarea, .stNumberInput input, [data-baseweb="select"] > div, [data-testid="stDateInput"] input { background:#101A29 !important; color:var(--text) !important; border-color:#344258 !important; border-radius:9px !important; }
-      .stTextInput input:focus, .stTextArea textarea:focus, .stNumberInput input:focus { border-color:var(--accent-strong) !important; box-shadow:0 0 0 1px var(--accent-strong) !important; }
-      [data-testid="stMetric"] { background:var(--panel); padding:1rem; border-radius:13px; border:1px solid var(--border); }
-      [data-testid="stMetricLabel"] { color:var(--muted) !important; }
-      [data-testid="stMetricValue"] { color:var(--text) !important; }
-      [data-testid="stAlert"] { border-radius:10px; border:1px solid var(--border); background:var(--panel); }
+      [data-testid="stFormSubmitButton"] button,.stButton>button[kind="primary"] { background:var(--accent); border-color:var(--accent); color:#FFFFFF; }
+      [data-testid="stFormSubmitButton"] button:hover,.stButton>button[kind="primary"]:hover { background:var(--accent-dark); border-color:var(--accent-dark); color:#FFFFFF; }
+      .stTextInput input,.stTextArea textarea,.stNumberInput input,[data-baseweb="select"] > div,[data-testid="stDateInput"] input { background:#FFFFFF !important; color:var(--text) !important; border:1px solid #DCE3F0 !important; border-radius:10px !important; }
+      .stTextInput input:focus,.stTextArea textarea:focus,.stNumberInput input:focus { border-color:var(--accent) !important; box-shadow:0 0 0 1px var(--accent) !important; }
+      [data-testid="stMetric"] { background:#FFFFFF; padding:1rem; border-radius:14px; border:1px solid var(--border); box-shadow:var(--shadow); }
+      [data-testid="stMetricLabel"],[data-testid="stMetricValue"] { color:var(--text) !important; }
+      [data-testid="stAlert"] { border-radius:12px; border:1px solid var(--border); background:#FFFFFF; }
+      [data-testid="stTabs"] [data-baseweb="tab-list"] { gap:.35rem; border-bottom:1px solid var(--border); }
+      [data-testid="stTabs"] [data-baseweb="tab"] { border-radius:9px 9px 0 0; padding:.65rem .9rem; }
+      [data-testid="stTabs"] [aria-selected="true"] { color:var(--accent) !important; border-bottom-color:var(--accent) !important; }
+      [data-testid="stExpander"] { border:1px solid var(--border); border-radius:12px; background:#FFFFFF; }
+      [data-testid="stChatMessage"] { background:#FFFFFF; border:1px solid var(--border); border-radius:14px; }
+      [data-testid="stProgress"] > div > div { background:var(--accent); }
       hr { border-color:var(--border); }
-      .status-pill { display:inline-block;padding:.25rem .62rem;border-radius:999px;background:rgba(85,201,154,.1);color:#8DDBB8;font-size:.75rem;border:1px solid rgba(85,201,154,.24); }
-      .small { font-size:.86rem; color:var(--muted); }
-      input[type="radio"] { accent-color:var(--accent-strong); }
-      @media(max-width:700px){ .main .block-container{padding-top:1.25rem}.hero{padding:1.2rem}.hero-title{font-size:1.55rem}.metric-value{font-size:1.4rem} }
+      .status-pill { display:inline-block;padding:.28rem .68rem;border-radius:999px;background:#EAF8F2;color:#147A5A;font-size:.75rem;font-weight:700;border:1px solid #CDEFE0; }
+      input[type="radio"],input[type="checkbox"] { accent-color:var(--accent); }
+      @media(max-width:700px) {
+        .main .block-container { padding-top:1rem; }
+        .hero { padding:1.2rem; border-radius:15px; }
+        .hero-title { font-size:1.55rem; }
+        .metric-value { font-size:1.45rem; }
+      }
     </style>
     """, unsafe_allow_html=True)
 
@@ -145,9 +164,9 @@ def parse_json_response(text: str) -> Any | None:
 def chart_layout(fig: go.Figure, height: int = 300) -> go.Figure:
     fig.update_layout(
         height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": "#A0AEC0", "family": "DM Sans"}, margin={"l": 8, "r": 8, "t": 24, "b": 8},
-        legend={"bgcolor": "rgba(0,0,0,0)"}, xaxis={"gridcolor": "rgba(160,174,192,.09)", "zerolinecolor": "rgba(160,174,192,.12)"},
-        yaxis={"gridcolor": "rgba(160,174,192,.09)", "zerolinecolor": "rgba(160,174,192,.12)"},
+        font={"color": "#68758B", "family": "DM Sans"}, margin={"l": 8, "r": 8, "t": 24, "b": 8},
+        legend={"bgcolor": "rgba(0,0,0,0)"}, xaxis={"gridcolor": "#EDF0F6", "zerolinecolor": "#E1E6F0"},
+        yaxis={"gridcolor": "#EDF0F6", "zerolinecolor": "#E1E6F0"},
     )
     return fig
 
@@ -244,10 +263,10 @@ def fallback_quiz(subject: str, topic: str, count: int) -> list[dict[str, Any]]:
 
 
 def generate_quiz(subject: str, topic: str, difficulty: str, count: int) -> tuple[list[dict[str, Any]], str]:
-    prompt = f"""Create {count} original multiple-choice questions for a student quiz.
+    prompt = f"""Create exactly {count} original, curriculum-appropriate multiple-choice questions for a student quiz.
 Subject: {subject}. Topic: {topic}. Difficulty: {difficulty}.
 Return ONLY valid JSON: {{"questions":[{{"question":"...","options":["A...","B...","C...","D..."],"answer":"exactly one option string","explanation":"brief explanation"}}]}}.
-Ensure exactly four distinct options and answer exactly matches one option. Avoid ambiguity. Do not include markdown."""
+Ensure every question has exactly four distinct, plausible options; exactly one correct answer; and a concise, factually correct explanation. Vary the correct option position. Avoid repeated questions, trick wording, ambiguous stems, and unsupported claims. Return exactly the requested number of questions. Do not include markdown."""
     answer = ai_generate(prompt, json_mode=True)
     if answer:
         parsed = parse_json_response(answer)
@@ -678,7 +697,7 @@ def analytics_page() -> None:
             completed = sum(bool(t["completed"]) for t in tasks)
             frame = pd.DataFrame([{"Status": "Completed", "Tasks": completed}, {"Status": "Pending", "Tasks": len(tasks)-completed}])
             fig = px.pie(frame, names="Status", values="Tasks", hole=.66, color="Status", color_discrete_map={"Completed": "#55C99A", "Pending": "#4C83D8"})
-            fig.update_traces(textinfo="label+value", textfont_color="#E8EDF5")
+            fig.update_traces(textinfo="label+value", textfont_color="#26334B")
             st.plotly_chart(chart_layout(fig, 310), use_container_width=True)
             st.progress(completed / len(tasks), text=f"{completed} complete · {len(tasks)-completed} pending")
         else:
@@ -767,5 +786,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     if get_script_run_ctx(suppress_warning=True) is None:
-        raise SystemExit("Run this app with `streamlit run app.py`.")
+        raise SystemExit("Run this app with `python -m streamlit run streamlit_app.py`.")
     main()

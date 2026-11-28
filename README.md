@@ -1,6 +1,6 @@
 # EduGenius AI — Smart Learning Assistant
 
-EduGenius AI is a multi-page Streamlit learning assistant with a premium **Aurora Intelligence** dark theme. It includes a dashboard, learning assessment, Gemini-powered tutor, personalized weekly planner, quiz generator, PDF/DOCX/TXT/Markdown analyzer, interactive Plotly analytics, and profile/AI settings.
+EduGenius AI is a multi-page Streamlit learning assistant with a premium **light theme** with a white, blue, and violet visual system. It includes a dashboard, learning assessment, Gemini-powered tutor, personalized weekly planner, quiz generator, PDF/DOCX/TXT/Markdown analyzer, interactive Plotly analytics, and profile/AI settings.
 
 ## Features
 
@@ -27,7 +27,7 @@ cd EduGenius-AI
 python -m venv .venv
 source .venv/bin/activate       # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m streamlit run app.py
+python -m streamlit run streamlit_app.py
 ```
 
 Open the local URL printed by Streamlit (normally `http://localhost:8501`).
@@ -60,7 +60,7 @@ The model can be selected in **Settings and About → AI settings**. Use **Valid
 ## Deploy to Streamlit Community Cloud
 
 1. Push the contents of this project to a GitHub repository. Do not commit real secrets.
-2. In Streamlit Community Cloud, choose **New app**, select the repository and branch, and set the main file path to `app.py` (or `EduGenius-AI/app.py` if the repository contains a parent folder).
+2. In Streamlit Community Cloud, choose **New app**, select the repository and branch, and set the main file path to `streamlit_app.py`.
 3. In the app's **Advanced settings → Secrets**, add:
 
    ```toml
@@ -79,7 +79,7 @@ AI-generated educational content can contain errors. Verify important claims and
 
 ```text
 EduGenius-AI/
-├── app.py
+├── streamlit_app.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
