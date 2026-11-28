@@ -51,14 +51,24 @@ def apply_theme() -> None:
         --success:#138A68; --shadow:0 10px 30px rgba(31,48,86,.06);
       }
       html, body, [class*="css"] { font-family:'DM Sans',sans-serif; color:var(--text); }
-      .stApp { background:radial-gradient(circle at 85% 0%,rgba(116,132,255,.09),transparent 28%),var(--bg); }
+      .stApp { background:radial-gradient(ellipse at 88% 0%,rgba(116,132,255,.12),transparent 32%),radial-gradient(ellipse at 0% 45%,rgba(92,128,230,.045),transparent 28%),var(--bg); }
       .main .block-container { max-width:1480px; padding-top:1.7rem; padding-bottom:3rem; }
+      [data-testid="stMainBlockContainer"] { color:var(--text); }
+      [data-testid="stSidebar"] { box-shadow:8px 0 28px rgba(31,48,86,.035); }
+      [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:var(--muted); }
+      [data-testid="stSidebar"] hr { margin:.85rem 0; border-color:var(--border); }
+      ::selection { background:#DDE4FF; color:#263B9A; }
       [data-testid="stHeader"] { background:rgba(246,248,252,.88); }
       [data-testid="stSidebar"] { background:#FFFFFF; border-right:1px solid var(--border); }
       [data-testid="stSidebar"] > div:first-child { background:#FFFFFF; }
       [data-testid="stSidebar"] * { color:var(--text); }
-      [data-testid="stSidebar"] [data-testid="stRadio"] label { padding:.48rem .65rem; border-radius:10px; }
-      [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:var(--accent-soft); }
+      [data-testid="stSidebar"] [data-testid="stRadio"] > label { display:none; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] { gap:.28rem; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] { padding:.58rem .72rem; border-radius:11px; border:1px solid transparent; transition:all .16s ease; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"]:hover { background:var(--accent-soft); border-color:#E0E6FF; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"][aria-checked="true"] { background:linear-gradient(105deg,#EEF1FF,#F5F2FF); border-color:#DDE3FF; color:#4054CF; font-weight:700; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] > div:first-child { display:none; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] p { font-size:.91rem; }
       h1,h2,h3,h4 { font-family:'Plus Jakarta Sans','DM Sans',sans-serif !important; letter-spacing:-.035em; color:var(--text) !important; font-weight:750 !important; }
       h1 { font-size:2rem !important; } h2 { font-size:1.45rem !important; } h3 { font-size:1.12rem !important; }
       p, label, span, li { color:inherit; }
@@ -784,12 +794,12 @@ def render_sidebar() -> str:
     if st.session_state.get("_route_pending") in PAGE_OPTIONS:
         st.session_state.nav_page = st.session_state.pop("_route_pending")
     with st.sidebar:
-        st.markdown("<div style='padding:.5rem 0 1rem'><div style='font:700 1.35rem DM Sans;color:#E8EDF5'>✦ EduGenius<span style='color:#76A9FA'> AI</span></div><div style='color:#A0AEC0;font-size:.79rem;margin-top:.2rem'>SMART LEARNING ASSISTANT</div></div>", unsafe_allow_html=True)
+        st.markdown("<div style='padding:.65rem .35rem 1.15rem'><div style='font:800 1.38rem "Plus Jakarta Sans",sans-serif;letter-spacing:-.045em;color:#202D49'>✦ EduGenius <span style='background:linear-gradient(90deg,#5268E8,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent'>AI</span></div><div style='color:#8290A3;font-size:.68rem;font-weight:700;letter-spacing:.13em;margin-top:.32rem'>SMART LEARNING WORKSPACE</div></div>", unsafe_allow_html=True)
         st.markdown("<div class='section-kicker'>Workspace</div>", unsafe_allow_html=True)
         selected = st.radio("Navigate", PAGE_OPTIONS, key="nav_page", label_visibility="collapsed")
         st.divider()
         name = st.session_state.profile.get("name", "Student")
-        st.markdown(f"<div class='glass-card' style='padding:.9rem'><div style='color:#76A9FA;font-weight:700'>◉ &nbsp;{name}</div><div class='small'>{st.session_state.profile.get('level', 'High school')} learner</div></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='glass-card' style='padding:.9rem'><div style='color:#5268E8;font-weight:700'>◉ &nbsp;{name}</div><div class='small'>{st.session_state.profile.get('level', 'High school')} learner</div></div>", unsafe_allow_html=True)
         st.markdown("<div style='color:#8290A3;font-size:.72rem;margin-top:1rem'>EDUGENIUS AI · v1.0</div>", unsafe_allow_html=True)
     return selected
 
