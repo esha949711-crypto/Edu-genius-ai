@@ -1,4 +1,4 @@
-om __future__ import annotations
+from __future__ import annotations
 
 import json
 import os
@@ -769,4 +769,3 @@ if __name__ == "__main__":
     if get_script_run_ctx(suppress_warning=True) is None:
         raise SystemExit("Run this app with `streamlit run app.py`.")
     main()
-            
