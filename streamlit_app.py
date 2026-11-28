@@ -6,6 +6,7 @@ import re
 import uuid
 from collections import Counter
 from datetime import date, datetime, timedelta
+from html import escape as html_escape
 from typing import Any
 
 import numpy as np
@@ -865,12 +866,12 @@ def render_sidebar() -> str:
     if st.session_state.get("_route_pending") in PAGE_OPTIONS:
         st.session_state.nav_page = st.session_state.pop("_route_pending")
     with st.sidebar:
-        st.markdown("<div style='padding:.65rem .35rem 1.15rem'><div style='font:800 1.38rem "Plus Jakarta Sans",sans-serif;letter-spacing:-.045em;color:#202D49'>✦ EduGenius <span style='background:linear-gradient(90deg,#5268E8,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent'>AI</span></div><div style='color:#8290A3;font-size:.68rem;font-weight:700;letter-spacing:.13em;margin-top:.32rem'>SMART LEARNING WORKSPACE</div></div>", unsafe_allow_html=True)
+        st.markdown("<div style='padding:.65rem .35rem 1.15rem'><div style='font:800 1.38rem &quot;Plus Jakarta Sans&quot;,sans-serif;letter-spacing:-.045em;color:#202D49'>✦ EduGenius <span style='background:linear-gradient(90deg,#5268E8,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent'>AI</span></div><div style='color:#8290A3;font-size:.68rem;font-weight:700;letter-spacing:.13em;margin-top:.32rem'>SMART LEARNING WORKSPACE</div></div>", unsafe_allow_html=True)
         st.markdown("<div class='section-kicker'>Workspace</div>", unsafe_allow_html=True)
         nav_icons = {"Dashboard": "⌂", "Learning Assessment": "◎", "AI Study Tutor": "✦", "Personalized Study Planner": "▦", "Smart Quiz Generator": "✓", "Document Analyzer": "▤", "Learning Analytics": "↗", "Settings and About": "⚙"}
         selected = st.radio("Navigate", PAGE_OPTIONS, key="nav_page", label_visibility="collapsed", format_func=lambda page: f"{nav_icons.get(page, '•')}   {page}")
         st.divider()
-        name = st.session_state.profile.get("name", "Student")
+        name = html_escape(str(st.session_state.profile.get("name", "Student")))
         st.markdown(f"<div class='glass-card' style='padding:.9rem'><div style='color:#5268E8;font-weight:700'>◉ &nbsp;{name}</div><div class='small'>{st.session_state.profile.get('level', 'High school')} learner</div></div>", unsafe_allow_html=True)
         st.markdown("<div style='color:#8290A3;font-size:.72rem;margin-top:1rem'>EDUGENIUS AI · v1.0</div>", unsafe_allow_html=True)
     return selected
